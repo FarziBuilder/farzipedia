@@ -85,8 +85,9 @@ PROXY_RATE_WINDOW = int(os.environ.get("PROXY_RATE_WINDOW", "60"))  # seconds
 # Only FarziPedia's own request shape gets the server's key: its model, a
 # capped max_tokens, no streaming. Without these checks the proxy is an open,
 # free Claude API billed to us. The Chrome extension sends claude-opus-4-8; the
-# iPhone app (1.0 build 8+) sends claude-opus-5-5 in fast mode.
-PROXY_MODELS = {m.strip() for m in os.environ.get("PROXY_MODELS", "claude-opus-4-8,claude-opus-5-5").split(",") if m.strip()}
+# iPhone app (1.0 build 8+) writes with claude-opus-5-5 in fast mode and, from
+# build 9, asks claude-haiku-5-5 for a few quick facts to show while it works.
+PROXY_MODELS = {m.strip() for m in os.environ.get("PROXY_MODELS", "claude-opus-4-8,claude-opus-5-5,claude-haiku-5-5").split(",") if m.strip()}
 PROXY_MAX_TOKENS = int(os.environ.get("PROXY_MAX_TOKENS", "32000"))
 _proxy_buckets: dict[str, deque] = defaultdict(deque)
 _proxy_lock = threading.Lock()
