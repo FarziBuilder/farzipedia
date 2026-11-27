@@ -29,7 +29,7 @@
       </p>
       <p class="font-codex text-ink-700 text-sm mt-3">
         Effective date: <span class="font-mono not-italic">2026-05-25</span> ·
-        Last updated: <span class="font-mono not-italic">2026-11-13</span>
+        Last updated: <span class="font-mono not-italic">2026-11-27</span>
       </p>
       <div class="ornament-rule mt-5 max-w-md mx-auto"><span class="fleuron">❧</span></div>
     </div>
@@ -145,9 +145,10 @@
       </p>
       <ul class="list-disc pl-6 mb-4 space-y-1">
         <li><strong>What it reads.</strong> When you paste a video link and tap <em>Render the Codex</em>, the app opens that video's watch page from YouTube in a browser view inside the app. From that page it reads the same public metadata and caption track as the extension (§2.1), and captures frames from the video shown on screen (at most 25 per video). It does not read anything else on your phone, and it has no playlist mode.</li>
-        <li><strong>Generation always goes through our server.</strong> The app has no API key setting. It sends the transcript, the video's title and channel, and the frames to <span class="font-mono text-sm">farzipedia.com/v1/proxy/messages</span>, which forwards them to Anthropic with FarziPedia's key, exactly as described in §2.2. Our server does not store or log them.</li>
+        <li><strong>Generation always goes through our server.</strong> The app has no API key setting. It sends the transcript, the video's title and channel, and the frames to <span class="font-mono text-sm">farzipedia.com/v1/proxy/messages</span>, which forwards them to Anthropic with FarziPedia's key, exactly as described in §2.2. Our server does not store or log them. The app uses Anthropic's Claude Opus 5.5 model, in its fast mode.</li>
         <li><strong>Publishing.</strong> The finished post and its frames are uploaded to farzipedia.com and appear in the public library, as in §2.3. If the upload fails, the post stays on your phone. The app also sends a small request to <span class="font-mono text-sm">farzipedia.com/v1/repos</span> to check which of our addresses is answering.</li>
         <li><strong>On your phone.</strong> Each post you render (its text, frames, and the source video's details) is saved in the app's own storage and listed in your library until you delete it: swipe left on it in the library, or delete the app to remove them all. Sharing a post as a PDF or Markdown file happens only when you choose it, through iOS's share sheet.</li>
+        <li><strong>Optional YouTube sign-in.</strong> From the home screen you can sign in to YouTube, for example so a YouTube Premium account plays without ads while frames are captured. Google's own sign-in page runs in the app's browser view: FarziPedia never sees your password or account details, and the sign-in cookies stay in that browser view on your phone. <em>Sign out</em> on the home screen removes them.</li>
         <li><strong>YouTube inside the app.</strong> Because the app loads the video's page from YouTube, YouTube receives the same request data and may set the same cookies in the app's browser view as it would in a browser. These stay inside the app; we cannot read them.</li>
         <li><strong>No accounts, ads, analytics, or tracking.</strong> The app has no sign-in, contains no advertising or analytics code, and does not track you across other apps or websites.</li>
       </ul>
@@ -242,7 +243,7 @@
         If we materially change how we collect, use, or share information we will update this page and, where reasonable, bump the extension's version number with a note in the release. The "Last updated" date at the top of this page always reflects the current revision. Material changes will be noted in the GitHub commit history of <a href="https://github.com/FarziBuilder/farzipedia" class="text-accent-500 underline decoration-dotted" target="_blank" rel="noopener">FarziBuilder/farzipedia</a> for transparency.
       </p>
       <p class="mb-4">
-        The 2026-11-13 revision adds the iPhone app (§2.6). The 2026-10-19 revision describes extension version 0.5.5, which no longer needs your own API key: without one, it sends generation requests through our server, which forwards them to Anthropic with FarziPedia's key. The 2026-10-17 revision described version 0.5.4, which required your own key and called Anthropic directly. Earlier versions sent the transcript and frames through a proxy on our server at farzi.me, a domain we no longer use.
+        The 2026-11-27 revision covers the iPhone app's optional YouTube sign-in and its move to Claude Opus 5.5 (§2.6). The 2026-11-13 revision adds the iPhone app (§2.6). The 2026-10-19 revision describes extension version 0.5.5, which no longer needs your own API key: without one, it sends generation requests through our server, which forwards them to Anthropic with FarziPedia's key. The 2026-10-17 revision described version 0.5.4, which required your own key and called Anthropic directly. Earlier versions sent the transcript and frames through a proxy on our server at farzi.me, a domain we no longer use.
       </p>
 
       <!-- ==================== Contact ==================== -->
